@@ -1,3 +1,27 @@
+// =====================================================================
+// IoT Smart Plant Monitor (NodeMCU ESP8266 + Blynk)
+// ---------------------------------------------------------------------
+// Board:    NodeMCU ESP8266
+// Sensors:  DHT11 (temperature + humidity) on GPIO2 / D4,
+//           analog soil-moisture sensor on A0
+// Serial:   115200 baud (prints humidity, temperature, moisture)
+//
+// Blynk virtual pins (sent every loop):
+//   V10  humidity [%]
+//   V11  temperature [deg C]
+//   V12  soil-moisture raw value; widget turns green when <= 1000
+//        (wet) and red when > 1000 (dry)
+//
+// Notes: the OLED (SSD1306) libraries and screen settings are included
+// but the display is not used in this sketch. The water-pump relay is
+// switched from the Blynk app; there is no pump code here.
+//
+// Before uploading: set your own BLYNK_TEMPLATE_ID / NAME,
+// YOUR_AUTH_TOKEN, YOUR_WIFI_SSID and YOUR_WIFI_PASSWORD below.
+//
+// Author: Technolokar (Ajay Arjun Mannolkar)
+// =====================================================================
+
 #define BLYNK_TEMPLATE_ID "TMPLZAjilV08"
 #define BLYNK_TEMPLATE_NAME "AMRAT"
 #include <Adafruit_GFX.h>
